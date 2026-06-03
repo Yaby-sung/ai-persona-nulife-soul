@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>AI Persona ｜ AI 內在探索 ｜ 抗老研究室版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     AI Persona ｜ AI 內在探索 ｜ 抗老研究室版
+     靈魂建議書 內在探索網站
+     V1.6 / 2026
+     ============================================================ -->
+
+<style>
+  /* ==================== Reset ==================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  /* 字型 fallback 鏈：確保任何系統都能正確顯示繁中 */
+  body, button, input, textarea, select {
+    font-family:
+      'Noto Sans TC',
+      'PingFang TC',           /* iOS, macOS */
+      '蘋方-繁',
+      'Heiti TC',              /* macOS 後備 */
+      '黑體-繁',
+      'Microsoft JhengHei',    /* Windows */
+      '微軟正黑體',
+      'Source Han Sans TC',    /* 思源黑體 */
+      'Source Han Sans TW',
+      'Hiragino Sans GB',      /* iOS 中文 */
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #000;
+    color: #f5f0e8;
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  button { cursor: pointer; border: none; background: none; color: inherit; }
+  input, textarea { font-size: inherit; color: inherit; }
+
+  /* Placeholder 字型強制（iOS Safari 會用獨立字型） */
+  ::placeholder,
+  ::-webkit-input-placeholder,
+  ::-moz-placeholder,
+  :-ms-input-placeholder {
+    font-family:
+      'Noto Sans TC',
+      'PingFang TC',
+      '蘋方-繁',
+      'Heiti TC',
+      '黑體-繁',
+      'Microsoft JhengHei',
+      '微軟正黑體',
+      sans-serif !important;
+    color: rgba(245, 240, 232, 0.35) !important;
+    opacity: 1;
+  }
+
+  /* ==================== Variables ==================== */
+  :root {
+    --bg-base: #050508;
+    --text-cream: #f5f0e8;
+    --text-soft: #b8b3a8;
+    --text-mute: #6b6660;
+    --accent-purple: #a78bfa;
+    --accent-pink: #f472b6;
+    --accent-cyan: #67e8f9;
+    --accent-gold: #fcd34d;
+    --accent-rose: #fb7185;
+    --gold-soft: #c9a96e;
+    --serif: 'Noto Serif TC', 'Songti TC', '宋體', 'PingFang TC', '蘋方-繁', 'Microsoft JhengHei', '微軟正黑體', serif;
+    --sans: 'Noto Sans TC', 'PingFang TC', '蘋方-繁', 'Heiti TC', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+  }
+
+  /* ==================== Background Effects (V2.0 強化版) ==================== */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      /* 左下行星感大光暈 */
+      radial-gradient(circle at 5% 90%, rgba(167, 139, 250, 0.22) 0%, transparent 35%),
+      /* 右側星雲 */
+      radial-gradient(ellipse at 95% 50%, rgba(244, 114, 182, 0.15) 0%, transparent 45%),
+      /* 右上角行星感 */
+      radial-gradient(circle at 90% 10%, rgba(103, 232, 249, 0.12) 0%, transparent 30%),
+      /* 中央微微光暈 */
+      radial-gradient(ellipse at 50% 50%, rgba(167, 139, 250, 0.08) 0%, transparent 60%),
+      var(--bg-base);
+  }
+
+  /* 星點效果（用 CSS 模擬星空） */
+  .bg-stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 45% 15%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 35% 35%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 95% 25%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 5% 45%, rgba(255,255,255,0.7), transparent);
+    background-size: 100% 100%;
+    animation: twinkle 8s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+    animation: orbFloat 20s ease-in-out infinite;
+  }
+  .orb-1 { width: 400px; height: 400px; background: var(--accent-purple); top: -100px; left: -100px; }
+  .orb-2 { width: 350px; height: 350px; background: var(--accent-pink); bottom: -100px; right: -100px; animation-delay: -5s; animation-duration: 25s; }
+  .orb-3 { width: 300px; height: 300px; background: var(--accent-cyan); top: 40%; right: 10%; animation-delay: -10s; animation-duration: 30s; opacity: 0.2; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(50px, -30px) scale(1.1); }
+    66%      { transform: translate(-30px, 40px) scale(0.95); }
+  }
+
+  /* ==================== Layout ==================== */
+  .container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px 60px;
+    max-width: 100%;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 580px;
+    display: none;
+    animation: fadeIn 0.8s ease-out;
+  }
+  .page.active { display: flex; flex-direction: column; align-items: center; }
+
+  /* 封面頁特殊處理：不限制寬度，讓 4 個 icon 可以橫排 */
+  .page.is-cover {
+    max-width: 1100px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== Progress Bar ==================== */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    z-index: 100;
+    display: none;
+  }
+  .progress-bar.show { display: block; }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink), var(--accent-cyan));
+    transition: width 0.6s ease;
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.6);
+  }
+
+  /* ==================== Branding ==================== */
+  .brand {
+    position: fixed;
+    top: 16px; right: 20px;
+    font-size: 11px;
+    color: var(--text-mute);
+    z-index: 50;
+    letter-spacing: 0.05em;
+    font-family: var(--sans);
+  }
+
+  /* ==================== Cover Page (V2.0 雙 Logo 版型) ==================== */
+
+  /* 封面整體容器 */
+  .cover-wrap {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 100px 24px 80px;
+  }
+
+  /* 左上、右上 Logo 區 */
+  .cover-corner {
+    position: absolute;
+    top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-corner.left { left: 32px; }
+  .cover-corner.right { right: 32px; }
+
+  .cover-corner-img {
+    width: 73px;   /* V1.7: 放大 30% (56→73) */
+    height: 73px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .cover-corner-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .cover-corner-title {
+    font-family: var(--serif);
+    font-size: 18px;   /* V1.7: 配合 Logo 放大 (16→18) */
+    color: var(--text-cream);
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .cover-corner-sub {
+    font-size: 12px;   /* V1.7: 配合放大 (11→12) */
+    color: var(--text-soft);
+    letter-spacing: 0.15em;
+    margin-top: 4px;
+  }
+
+  /* Logo 暫時佔位（沒有圖檔時的後備樣式） */
+  .logo-placeholder {
+    width: 73px;   /* V1.7: 放大 30% */
+    height: 73px;
+    border: 1.5px solid var(--gold-soft);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--gold-soft);
+    flex-shrink: 0;
+  }
+  .logo-placeholder.persona {
+    background: radial-gradient(circle, rgba(201, 169, 110, 0.1), transparent);
+  }
+  .logo-placeholder.nulife {
+    border-image: linear-gradient(135deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan)) 1;
+    border-style: solid;
+    border-radius: 0;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.15), transparent);
+  }
+
+  /* 中央大標 */
+  .cover-main {
+    text-align: center;
+    margin: 40px 0;
+  }
+  .cover-headline {
+    font-family: var(--serif);
+    font-size: clamp(48px, 11vw, 96px);
+    font-weight: 400;   /* V1.7: 從 700 改為 400，更纖細優雅 */
+    background: linear-gradient(135deg, #67e8f9 0%, #a78bfa 40%, #f472b6 80%, #fcd34d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.08em;   /* 字距稍微加大讓細字更透氣 */
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .cover-star {
+    color: var(--gold-soft);
+    font-size: 20px;
+    margin: 12px 0 24px;
+    opacity: 0.7;
+  }
+  .cover-tagline-line {
+    font-family: var(--serif);
+    font-size: clamp(18px, 3.5vw, 24px);
+    color: var(--text-cream);
+    line-height: 2;
+    margin-top: 8px;
+  }
+
+  /* 4 個 Feature Icons */
+  .features {
+    display: flex;
+    gap: clamp(20px, 4vw, 60px);
+    margin-top: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 140px;
+  }
+  .feature-icon {
+    width: 54px;
+    height: 54px;
+    border: 1.5px solid rgba(167, 139, 250, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-purple);
+    margin-bottom: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 16px rgba(167, 139, 250, 0.1);
+  }
+  .feature:hover .feature-icon {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+    box-shadow: 0 0 24px rgba(244, 114, 182, 0.3);
+    transform: translateY(-2px);
+  }
+  .feature-icon svg { width: 26px; height: 26px; }
+  .feature-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-cream);
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .feature-desc {
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+  }
+
+  /* 封面頁尾簽名 */
+  .cover-signature {
+    margin-top: 60px;
+    font-size: 11px;
+    color: var(--text-mute);
+    letter-spacing: 0.4em;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  /* 大按鈕（封面用）— V1.7 長橢圓型（pill shape） */
+  .cover-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 56px;
+    margin-top: 16px;
+    border: 1.5px solid transparent;
+    border-radius: 9999px;   /* 用超大數值確保完美橢圓 */
+    /* 雙層 background：內層深色填充 + 外層漸層當邊框 */
+    background:
+      linear-gradient(rgba(10, 10, 15, 0.85), rgba(10, 10, 15, 0.85)) padding-box,
+      linear-gradient(135deg, var(--accent-purple), var(--accent-pink)) border-box;
+    color: var(--text-cream);
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: 0.2em;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 24px rgba(167, 139, 250, 0.3);
+    cursor: pointer;
+  }
+  .cover-cta:hover {
+    background:
+      linear-gradient(rgba(20, 15, 40, 0.85), rgba(20, 15, 40, 0.85)) padding-box,
+      linear-gradient(135deg, var(--accent-purple), var(--accent-pink)) border-box;
+    box-shadow: 0 0 40px rgba(167, 139, 250, 0.6);
+    transform: translateY(-2px);
+  }
+  .cover-cta-arrow {
+    transition: transform 0.3s ease;
+  }
+  .cover-cta:hover .cover-cta-arrow {
+    transform: translateX(6px);
+  }
+
+  /* 手機板：corner 縮小、features 改成 2x2 */
+  @media (max-width: 600px) {
+    .cover-corner { top: 16px; gap: 8px; }
+    .cover-corner.left { left: 16px; }
+    .cover-corner.right { right: 16px; }
+    .cover-corner-img, .logo-placeholder { width: 52px; height: 52px; }
+    .cover-corner-title { font-size: 14px; }
+    .cover-corner-sub { font-size: 10px; }
+    .cover-headline { font-size: 56px; letter-spacing: 0.06em; }
+    .features { gap: 16px; margin-top: 40px; }
+    .feature { max-width: 130px; min-width: 130px; }
+    .feature-icon { width: 44px; height: 44px; }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature-title { font-size: 13px; }
+    .feature-desc { font-size: 10px; }
+    .cover-wrap { padding: 90px 16px 60px; }
+  }
+
+  /* 保留舊樣式給其他頁面用 */
+  .cover-title {
+    font-family: var(--serif);
+    text-align: center;
+  }
+  .cover-en {
+    font-size: clamp(30px, 6.5vw, 46px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+  .cover-zh {
+    font-size: clamp(26px, 5.5vw, 40px);
+    font-weight: 500;
+    color: var(--text-cream);
+    letter-spacing: 0.12em;
+    margin-bottom: 28px;
+  }
+  .cover-sub {
+    font-size: clamp(18px, 3.8vw, 26px);
+    color: var(--gold-soft);
+    margin-bottom: 60px;
+    letter-spacing: 0.18em;
+    font-weight: 400;
+  }
+  .cover-tagline {
+    text-align: center;
+    margin: 40px 0;
+  }
+  .cover-tagline-text {
+    font-family: var(--serif);
+    font-size: clamp(20px, 4vw, 26px);
+    color: var(--text-cream);
+    line-height: 2;
+    margin-bottom: 8px;
+  }
+  .cover-divider {
+    margin: 50px auto 30px;
+    text-align: center;
+    color: var(--gold-soft);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+  }
+
+  /* ==================== Ritual Text ==================== */
+  .ritual {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .ritual-text {
+    font-family: var(--serif);
+    font-size: clamp(18px, 3.5vw, 22px);
+    line-height: 2.2;
+    color: var(--text-cream);
+    white-space: pre-line;
+    margin-bottom: 60px;
+  }
+  .ritual-decoration {
+    color: var(--gold-soft);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+    margin: 30px 0;
+  }
+
+  /* ==================== Section Intro ==================== */
+  .section-intro {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .section-label {
+    font-size: 12px;
+    color: var(--gold-soft);
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 6vw, 36px);
+    font-weight: 500;
+    color: var(--text-cream);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--text-soft);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+    font-family: var(--sans);
+  }
+
+  /* ==================== Question ==================== */
+  .question-num {
+    font-size: 12px;
+    color: var(--gold-soft);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+  .question-label {
+    font-family: var(--serif);
+    font-size: clamp(22px, 4.5vw, 28px);
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--text-cream);
+    margin-bottom: 12px;
+  }
+  .question-hint {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 32px;
+    line-height: 1.7;
+    font-family: var(--sans);
+  }
+
+  /* ==================== Inputs ==================== */
+  .input-text, .input-textarea, .input-date {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--text-cream);
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: var(--sans);
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .input-text:focus, .input-textarea:focus, .input-date:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15), 0 0 20px rgba(167, 139, 250, 0.1);
+  }
+  .input-textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .input-textarea.large {
+    min-height: 180px;
+  }
+
+  /* Radio buttons */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .radio-option {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 15px;
+  }
+  .radio-option:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(167, 139, 250, 0.4);
+  }
+  .radio-option.selected {
+    background: rgba(167, 139, 250, 0.12);
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 16px rgba(167, 139, 250, 0.15);
+  }
+  .radio-circle {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.25s ease;
+  }
+  .radio-option.selected .radio-circle {
+    border-color: var(--accent-purple);
+    background: var(--accent-purple);
+    box-shadow: 0 0 8px rgba(167, 139, 250, 0.6);
+  }
+  .radio-option.selected .radio-circle::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Checkboxes */
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .checkbox-option:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(244, 114, 182, 0.4);
+  }
+  .checkbox-option.selected {
+    background: rgba(244, 114, 182, 0.10);
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 16px rgba(244, 114, 182, 0.15);
+  }
+  .checkbox-square {
+    width: 20px; height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+    margin-right: 12px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.25s ease;
+  }
+  .checkbox-option.selected .checkbox-square {
+    border-color: var(--accent-pink);
+    background: var(--accent-pink);
+  }
+  .checkbox-option.selected .checkbox-square::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .checkbox-limit {
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  /* ==================== Buttons ==================== */
+  .btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    color: var(--text-cream);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    transition: all 0.4s ease;
+    background: rgba(255, 255, 255, 0.02);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:hover {
+    border-color: var(--accent-purple);
+    background: rgba(167, 139, 250, 0.1);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+  }
+  .btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(244, 114, 182, 0.2));
+    border-color: rgba(167, 139, 250, 0.5);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.3), rgba(244, 114, 182, 0.3));
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.4);
+  }
+  .btn-pulse {
+    animation: btnPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.5); }
+    50% { box-shadow: 0 0 0 12px rgba(167, 139, 250, 0); }
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    width: 100%;
+  }
+  .btn-back {
+    color: var(--text-mute);
+    font-size: 13px;
+    padding: 8px 16px;
+    background: none;
+    border: none;
+  }
+  .btn-back:hover { color: var(--text-cream); background: none; box-shadow: none; }
+
+  /* ==================== Helpers ==================== */
+  .form-block { width: 100%; margin-bottom: 16px; }
+  .text-center { text-align: center; }
+  .hidden { display: none !important; }
+
+  /* Smooth fade for button reveal */
+  .reveal-btn {
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .reveal-btn.show {
+    opacity: 1;
+  }
+
+  /* ==================== Footer ==================== */
+  .footer {
+    position: fixed;
+    bottom: 12px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-mute);
+    letter-spacing: 0.15em;
+    z-index: 50;
+    pointer-events: none;
+    font-family: var(--sans);
+  }
+
+  /* ==================== Loading / Submitting ==================== */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+  }
+  .loading-overlay.show { display: flex; }
+  .loading-spinner {
+    width: 50px; height: 50px;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-top-color: var(--accent-purple);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 24px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    color: var(--text-soft);
+    font-size: 14px;
+    letter-spacing: 0.15em;
+  }
+
+  /* ==================== Responsive ==================== */
+  @media (max-width: 480px) {
+    .container { padding: 30px 20px 80px; }
+    .ritual-text { font-size: 17px; line-height: 2; }
+    .question-label { font-size: 21px; }
+    .btn { padding: 12px 28px; font-size: 14px; }
+    .footer { font-size: 9px; bottom: 8px; }
+    .brand { font-size: 10px; top: 12px; right: 16px; }
+  }
+
+  /* ==================== Error message ==================== */
+  .error-msg {
+    color: var(--accent-rose);
+    font-size: 13px;
+    margin-top: 8px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .error-msg.show { opacity: 1; }
+
+  /* Final / End page */
+  .end-icon {
+    font-size: 32px;
+    color: var(--gold-soft);
+    margin-bottom: 24px;
+    letter-spacing: 0.5em;
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景 -->
+<div class="bg-canvas"></div>
+<div class="bg-stars"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- 進度條 -->
+<div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- 品牌標識 -->
+<div class="brand" id="brand">AI 內在探索 ｜ 抗老研究室版</div>
+
+<!-- 主容器 -->
+<div class="container">
+  <!-- 動態渲染區 -->
+  <div id="pageHost"></div>
+</div>
+
+<!-- Footer -->
+<div class="footer" id="footer">Powered by  AI Persona  System</div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">正在用心收下你的故事⋯⋯</div>
+</div>
+
+<script>
+/* ============================================================
+   配置
+   ============================================================ */
+const CONFIG = {
+  PASSWORD: 'nulife2026',                                // 邀請碼
+  WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbxVAjEB_eteSZpZPif8KvKiV4XQ82C7Dp89blOrV4QFXvpgwOyBB-oraNXFKXWgu0oooQ/exec',
+  STORAGE_KEY: 'ai_persona_nulife_progress_v1',
+  MIN_TEXT_LENGTH: 1,                                    // 最少字數才能下一題（避免空白）
+  MIN_TEXTAREA_LENGTH: 5,                                // textarea 最少字數
+};
+
+/* ============================================================
+   問卷流程定義（41 題 + 儀式）
+   ============================================================ */
+const FLOW = [
+  // ============ 入場 ============
+  { type: 'cover' },
+  { type: 'password' },
+  {
+    type: 'ritual',
+    text: '親愛的，\n\n接下來這 30 分鐘，是你給自己的一次深呼吸。\n\n請先泡一杯你最喜歡的飲料，\n找一個不會被打擾的角落。\n\n我會問你 41 個問題。\n有些容易回答，有些需要靜下來想。\n\n不用快、不用完美。\n有些題目，光是讓你停下來想一想，\n就已經是收穫。\n\n準備好了，我們開始 ✨',
+    btnText: '開始這趟旅程',
+    delay: 5000
+  },
+
+  // ============ Layer 1: 核心人格層 ============
+  { type: 'section', label: 'LAYER 1 ｜ SECTION 1.1', title: '關於現在的你', subtitle: '讓我們從「你現在是誰」開始——\n這些是你今天站立的位置。' },
+
+  { type: 'question', id: 'q1', label: '你的名字是？', hint: '想被怎麼稱呼？暱稱也可以 ✨', input: 'text', placeholder: '輸入你的名字...' },
+  { type: 'question', id: 'q2', label: '你的本業是什麼？', hint: '職業 / 職稱 / 主要服務項目', input: 'textarea', placeholder: '例如：品牌行銷顧問，主要做品牌策略整合與 AI 應用工具開發...' },
+  { type: 'question', id: 'q3', label: '你的性別是？', input: 'radio', options: ['女', '男', '其他', '不願透露'] },
+  { type: 'question', id: 'q4', label: '你的出生年月日？', hint: '例如：1986-05-11', input: 'date' },
+  { type: 'question', id: 'q5', label: '用三個形容詞描述「現在的你」', hint: '直覺寫出來就好', input: 'textarea', placeholder: '例如：溫暖的、有智慧的、有創意的' },
+
+  { type: 'transition', text: '這些是你今天站立的位置。\n但「你是誰」遠不止於此——\n讓我們繼續往內走。' },
+
+  // Section 1.2
+  { type: 'section', label: 'LAYER 1 ｜ SECTION 1.2', title: '關於你的典範', subtitle: '你欣賞什麼樣的人，\n往往透露你想成為的樣子。' },
+
+  { type: 'question', id: 'q6', label: '你有特別欣賞或尊敬的人嗎？是誰？', hint: '家人 / 老師 / 公眾人物 / 作家 / 藝術家 / 虛構角色 / 歷史人物⋯⋯都可以', input: 'textarea', placeholder: '可以寫一個或多個...' },
+  { type: 'question', id: 'q7', label: '為什麼欣賞這個人？\n他身上的什麼特質吸引你？', input: 'textarea', large: true, placeholder: '慢慢寫，越具體越好...' },
+  { type: 'question', id: 'q8', label: '如果這個人現在就在你面前，\n你最想問他什麼？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q9', label: '在你心中，\n「真正成功的人」應該是什麼樣子？', input: 'textarea', large: true, placeholder: '...' },
+
+  { type: 'transition', text: '你欣賞的人，是你想成為的樣子。\n你不會去欣賞跟你毫無共鳴的人——\n他們身上的光，其實也是你身上的光。' },
+
+  // Section 1.3
+  { type: 'section', label: 'LAYER 1 ｜ SECTION 1.3', title: '關於你的故事', subtitle: '深呼吸一下。\n那些重要的時刻，塑造了今天的你。' },
+
+  { type: 'question', id: 'q10', label: '回想你的青春期，\n有沒有一段「對你影響很深」的經歷？', hint: '可以是一個地方、一個人、一件事、一段感情⋯⋯', input: 'textarea', large: true, placeholder: '慢慢回想...' },
+  { type: 'question', id: 'q11', label: '到目前為止，\n你人生中最有成就感的一刻是什麼？', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q12', label: '如果讓你給「五年前的自己」說一句話，\n你會說什麼？', input: 'textarea', placeholder: '...' },
+
+  { type: 'transition', text: '謝謝你願意回到那些重要的時刻。\n那些瞬間塑造了今天的你。\n接下來，我想問你一些關於「你做得好的事」。' },
+
+  // Section 1.4
+  { type: 'section', label: 'LAYER 1 ｜ SECTION 1.4', title: '關於你的天賦', subtitle: '關於你身上那些「你以為很普通，\n但其實很珍貴」的能力。' },
+
+  { type: 'question', id: 'q13', label: '你認為自己有哪些天賦或擅長的事？', input: 'textarea', placeholder: '把想到的都寫下來...' },
+  { type: 'question', id: 'q14', label: '想像你最了解你的朋友會說：\n「她最厲害的就是______」', hint: '從第三人稱視角描述自己', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q15', label: '什麼事情你做起來毫不費力，\n別人卻覺得很厲害？', input: 'textarea', large: true, placeholder: '通常這就是你的「無意識天賦」...' },
+  { type: 'question', id: 'q16', label: '最近一次讓你感到\n「為什麼別人不會這個？」的事情是什麼？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q17', label: '如果別人問你建議，\n你最常給出的建議是什麼？', input: 'textarea', placeholder: '...' },
+
+  { type: 'transition', text: '你身上有很多寶藏。\n有些你知道，有些你不知道。\n而我們的工作，就是把這些寶藏\n一個一個取出來看清楚。' },
+
+  // Section 1.5
+  { type: 'section', label: 'LAYER 1 ｜ SECTION 1.5', title: '關於你的渴望', subtitle: '你內心真正渴望的是什麼？' },
+
+  { type: 'question', id: 'q18', label: '如果可以放下現在所有責任，\n你最想去做什麼？', input: 'textarea', large: true, placeholder: '不用擔心現實，誠實寫出來...' },
+  { type: 'question', id: 'q19', label: '有什麼事情，\n是即使要花錢、花時間，你也願意去學的？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q20', label: '你最常吸收什麼類型的內容？', hint: '書、Podcast、YouTube、課程、社群皆可', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q21', label: '有沒有哪本書、哪個內容、哪個人，\n深深影響過你？為什麼？', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q22', label: '如果世界可以少一件事、多一件事，\n你希望是什麼？', input: 'textarea', large: true, placeholder: '...' },
+
+  { type: 'transition', text: '現在來到 V1.5 新加的三題——\n關於你和 AI 的關係。\n這個時代，怎麼跟 AI 共處，\n是每個人都要學會的新能力。' },
+
+  // Section 1.6 V1.5 新增
+  { type: 'section', label: 'LAYER 1 ｜ SECTION 1.6', title: '你與 AI 的關係', subtitle: '你和 AI 的關係，\n會決定你能走多遠。' },
+
+  { type: 'question', id: 'q23', label: '如果你可以擁有一個 AI 助理，\n你最希望它幫你做什麼？',
+    hint: '可複選 1-3 項',
+    input: 'checkbox', max: 3,
+    options: [
+      '幫我整理資料、分析數據',
+      '幫我發想創意、激發靈感',
+      '幫我自動化重複工作',
+      '幫我寫文案、潤飾文字',
+      '幫我模擬情境、體驗設計',
+      '幫我串連不同領域的資訊'
+    ]
+  },
+  { type: 'question', id: 'q24', label: '在團隊或工作中，\n你最自然的位置是？',
+    hint: '可複選 1-2 項',
+    input: 'checkbox', max: 2,
+    options: [
+      '提出創意、原型概念（創意模組）',
+      '規劃策略、設計流程（策略模組）',
+      '設計體驗、感受對方需求（體驗模組）',
+      '把事情有效跑起來、優化營運（智能營運模組）',
+      '對外傳播、影響他人（傳播模組）'
+    ]
+  },
+  { type: 'question', id: 'q25', label: '用一句話描述「你 + AI」是什麼樣的組合？', hint: '例如：「AI 是我的副駕駛」「AI 是我的鏡子」「AI 是我的研究員」', input: 'textarea', placeholder: '...' },
+
+  { type: 'transition', text: '你內在的人格樣貌，逐漸清晰了。\n接下來幾題，想多了解你\n「現實世界裡的角色」——\n你的本業，是什麼樣的存在？' },
+
+  // ============ Layer 2: 本業挖掘 ============
+  { type: 'section', label: 'LAYER 2', title: '關於你的本業', subtitle: '這些是你過去累積的根基，\n也會是你健康陪跑事業的起點。' },
+
+  { type: 'question', id: 'q26', label: '你的本業是什麼？\n這份工作做了多久？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q27', label: '在本業中，\n你最有成就感的一刻是什麼？', input: 'textarea', large: true, placeholder: '具體寫出那個故事...' },
+  { type: 'question', id: 'q28', label: '在本業中，\n你累積了哪些專業能力或方法論？', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q29', label: '本業中，\n你最常解決客戶的什麼問題？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q30', label: '本業客戶最常怎麼形容你？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q31', label: '你在本業裡，\n最相信什麼方法 / 哲學 / 觀念？', input: 'textarea', large: true, placeholder: '...' },
+
+  // ============ Layer 3: 健康陪跑 ============
+  { type: 'section', label: 'LAYER 3', title: '關於你的健康陪跑', subtitle: '是什麼樣的契機，\n讓你走進這個領域？' },
+
+  { type: 'question', id: 'q32', label: '你的「第一個健康轉折點」是什麼？', hint: '身體、心理、生活的轉折', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q33', label: '你最有感的如新產品故事或心得感受是什麼？', hint: '可以慢慢寫，越具體越好 ✨', input: 'textarea', large: true, placeholder: '完整的故事最動人...' },
+  { type: 'question', id: 'q34', label: '你印象最深的一位\n「身邊人健康改變」的故事？', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q35', label: '你最想陪伴的人是什麼樣的人？', hint: '用一段話描述', input: 'textarea', large: true, placeholder: '年齡、生活狀態、卡點⋯⋯' },
+  { type: 'question', id: 'q36', label: '你心中「真正的健康」是什麼？', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q37', label: '為什麼是抗老研究室？\n為什麼是現在？', input: 'textarea', large: true, placeholder: '...' },
+
+  // ============ Layer 4: 整合橋樑 ============
+  { type: 'section', label: 'LAYER 4 ⭐', title: '雙身份整合', subtitle: '「本業的你」和「健康陪跑員的你」，\n其實是同一個人，還是兩個人？' },
+
+  { type: 'question', id: 'q38', label: '你的本業專長，\n怎麼能幫助你做健康陪跑？', input: 'textarea', large: true, placeholder: '...' },
+  { type: 'question', id: 'q39', label: '你的本業客戶和健康客戶，\n是同一群人嗎？還是不同？', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q40', label: '用一句話介紹自己時，\n你會怎麼把兩個身份結合？', hint: '例如：「我是品牌顧問 × 健康陪跑員」', input: 'textarea', placeholder: '...' },
+  { type: 'question', id: 'q41', label: '如果有人問：「為什麼你既做本業又做健康陪跑？」\n你會怎麼回答？', input: 'textarea', large: true, placeholder: '說說你的整合敘事...' },
+
+  // ============ Email 收集 ============
+  { type: 'question', id: 'email', label: '請留下你的 Email', hint: '主理人會在 24-48 小時內，把你專屬的「靈魂建議書」寄到這個信箱', input: 'email', placeholder: 'your@email.com' },
+
+  // ============ 收尾儀式 ============
+  { type: 'final' },
+
+  // ============ 提交完成 ============
+  { type: 'thanks' }
+];
+
+/* ============================================================
+   狀態管理
+   ============================================================ */
+const state = {
+  currentIndex: 0,
+  answers: {},
+  startedAt: null,
+};
+
+/* ============================================================
+   localStorage 進度保存
+   ============================================================ */
+function saveProgress() {
+  try {
+    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({
+      currentIndex: state.currentIndex,
+      answers: state.answers,
+      startedAt: state.startedAt,
+    }));
+  } catch (e) {}
+}
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      // 只在問卷未完成時恢復進度（不是 cover/password 階段）
+      if (data.currentIndex > 2 && data.currentIndex < FLOW.length - 2) {
+        if (confirm('偵測到上次未完成的填答，是否繼續？\n（取消將重新開始）')) {
+          state.currentIndex = data.currentIndex;
+          state.answers = data.answers || {};
+          state.startedAt = data.startedAt;
+          return true;
+        }
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {}
+}
+
+/* ============================================================
+   渲染主邏輯
+   ============================================================ */
+const host = document.getElementById('pageHost');
+const progressBar = document.getElementById('progressBar');
+const progressFill = document.getElementById('progressFill');
+const brand = document.getElementById('brand');
+
+function render() {
+  const item = FLOW[state.currentIndex];
+  if (!item) return;
+
+  // 更新進度條（只在問卷階段顯示）
+  const isQuestionPhase = state.currentIndex > 2 && state.currentIndex < FLOW.length - 2;
+  progressBar.classList.toggle('show', isQuestionPhase);
+  if (isQuestionPhase) {
+    const totalQuestions = FLOW.filter(f => f.type === 'question').length;
+    const currentQuestionNum = FLOW.slice(0, state.currentIndex + 1).filter(f => f.type === 'question').length;
+    const pct = (currentQuestionNum / totalQuestions) * 100;
+    progressFill.style.width = pct + '%';
+  }
+
+  // 渲染對應頁面
+  let html = '';
+  switch (item.type) {
+    case 'cover':       html = renderCover(); break;
+    case 'password':    html = renderPassword(); break;
+    case 'ritual':      html = renderRitual(item); break;
+    case 'section':     html = renderSection(item); break;
+    case 'transition':  html = renderTransition(item); break;
+    case 'question':    html = renderQuestion(item); break;
+    case 'final':       html = renderFinal(); break;
+    case 'thanks':      html = renderThanks(); break;
+  }
+
+  // 封面頁特別套用更寬的容器
+  const extraClass = (item.type === 'cover') ? ' is-cover' : '';
+  host.innerHTML = `<div class="page active${extraClass}">${html}</div>`;
+  attachHandlers(item);
+
+  // 滾動到頂
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   各頁面渲染函數
+   ============================================================ */
+function renderCover() {
+  return `
+    <!-- 左上角：AI Persona Logo -->
+    <div class="cover-corner left">
+      <img src="ai-persona-logo.png" alt="AI Persona" class="cover-corner-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="logo-placeholder persona" style="display:none">AI</div>
+      <div class="cover-corner-text">
+        <div class="cover-corner-title">AI PERSONA</div>
+        <div class="cover-corner-sub">AI 人格探索系統</div>
+      </div>
+    </div>
+
+    <!-- 右上角：抗老研究室 Logo -->
+    <div class="cover-corner right">
+      <div class="cover-corner-text" style="text-align: right; align-items: flex-end;">
+        <div class="cover-corner-title">抗老研究室</div>
+        <div class="cover-corner-sub">抗老研究室版</div>
+      </div>
+      <img src="nulife-logo.png" alt="抗老研究室" class="cover-corner-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="logo-placeholder nulife" style="display:none">NS</div>
+    </div>
+
+    <!-- 中央大標 -->
+    <div class="cover-main">
+      <div class="cover-headline">AI 內在探索</div>
+      <div class="cover-star">✦</div>
+      <div class="cover-tagline-line">讓「你是誰」</div>
+      <div class="cover-tagline-line">成為「不被時代取代的力量」</div>
+    </div>
+
+    <!-- 進入按鈕 -->
+    <button class="cover-cta reveal-btn" id="coverNext">
+      進入探索旅程
+      <span class="cover-cta-arrow">→</span>
+    </button>
+
+    <!-- 4 個 Feature Icons -->
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44A2.5 2.5 0 0 1 4 17.5v-1a2.5 2.5 0 0 1-.05-4.95A2.5 2.5 0 0 1 5 7a2.5 2.5 0 0 1 2-2.49A2.5 2.5 0 0 1 9.5 2Z"/>
+            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44A2.5 2.5 0 0 0 20 17.5v-1a2.5 2.5 0 0 0 .05-4.95A2.5 2.5 0 0 0 19 7a2.5 2.5 0 0 0-2-2.49A2.5 2.5 0 0 0 14.5 2Z"/>
+          </svg>
+        </div>
+        <div class="feature-title">認識內在原型</div>
+        <div class="feature-desc">探索你的天賦與特質</div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="feature-title">理解人生角色</div>
+        <div class="feature-desc">找到你的使命與價值</div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div class="feature-title">對齊身心節奏</div>
+        <div class="feature-desc">活出健康的生命狀態</div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div class="feature-title">打造專屬 IP</div>
+        <div class="feature-desc">成為獨一無二的自己</div>
+      </div>
+    </div>
+
+    <!-- 封面簽名 -->
+    <div class="cover-signature">POWERED BY AI PERSONA SYSTEM</div>
+  `;
+}
+
+function renderPassword() {
+  return `
+    <div class="text-center">
+      <div class="section-label">PRIVATE  ｜  邀請碼進入</div>
+      <h2 class="section-title" style="margin-bottom: 8px;">這是一份私人邀請</h2>
+      <div class="section-subtitle" style="margin-bottom: 32px;">這個系統目前只開放給<br>抗老研究室的健康陪跑員使用</div>
+    </div>
+    <div class="form-block">
+      <input type="password" class="input-text" id="passwordInput" placeholder="輸入邀請碼" autocomplete="off" />
+      <div class="error-msg" id="passwordError">邀請碼不正確，請再試一次</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="passwordSubmit">確認進入</button>
+    </div>
+  `;
+}
+
+function renderRitual(item) {
+  return `
+    <div class="ritual">
+      <div class="ritual-decoration">✦  ✦  ✦</div>
+      <div class="ritual-text">${item.text}</div>
+      <div class="btn-row">
+        <button class="btn btn-primary reveal-btn" id="ritualNext">${item.btnText || '繼續'}</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderSection(item) {
+  return `
+    <div class="section-intro">
+      <div class="section-label">${item.label}</div>
+      <h2 class="section-title">${item.title}</h2>
+      <div class="section-subtitle" style="white-space: pre-line;">${item.subtitle || ''}</div>
+      <div class="btn-row">
+        <button class="btn btn-primary reveal-btn" id="sectionNext">繼續</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderTransition(item) {
+  return `
+    <div class="ritual">
+      <div class="ritual-decoration">✦</div>
+      <div class="ritual-text">${item.text}</div>
+      <div class="btn-row">
+        <button class="btn reveal-btn" id="transitionNext">繼續</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderQuestion(item) {
+  const value = state.answers[item.id] || '';
+  const num = FLOW.slice(0, state.currentIndex + 1).filter(f => f.type === 'question').length;
+  let inputHtml = '';
+
+  switch (item.input) {
+    case 'text':
+    case 'email':
+      inputHtml = `<input type="${item.input}" class="input-text" id="qInput" placeholder="${item.placeholder || ''}" value="${escapeHtml(value)}" autocomplete="off" />`;
+      break;
+    case 'date':
+      inputHtml = `<input type="date" class="input-date" id="qInput" value="${escapeHtml(value)}" />`;
+      break;
+    case 'textarea':
+      inputHtml = `<textarea class="input-textarea ${item.large ? 'large' : ''}" id="qInput" placeholder="${item.placeholder || ''}">${escapeHtml(value)}</textarea>`;
+      break;
+    case 'radio':
+      inputHtml = `<div class="radio-group">${item.options.map(opt => `
+        <div class="radio-option ${value === opt ? 'selected' : ''}" data-value="${escapeHtml(opt)}">
+          <div class="radio-circle"></div>
+          <div>${opt}</div>
+        </div>
+      `).join('')}</div>`;
+      break;
+    case 'checkbox':
+      const valArr = Array.isArray(value) ? value : (value ? value.split('|') : []);
+      inputHtml = `
+        ${item.max ? `<div class="checkbox-limit">最多選 ${item.max} 項</div>` : ''}
+        <div class="checkbox-group">${item.options.map(opt => `
+          <div class="checkbox-option ${valArr.includes(opt) ? 'selected' : ''}" data-value="${escapeHtml(opt)}">
+            <div class="checkbox-square"></div>
+            <div>${opt}</div>
+          </div>
+        `).join('')}</div>`;
+      break;
+  }
+
+  return `
+    <div class="form-block">
+      <div class="question-num">問題 ${num} / 41</div>
+      <div class="question-label" style="white-space: pre-line;">${item.label}</div>
+      ${item.hint ? `<div class="question-hint">${item.hint}</div>` : ''}
+      ${inputHtml}
+      <div class="error-msg" id="qError">請回答這個問題再繼續</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" id="qBack">← 回上一題</button>
+      <button class="btn btn-primary" id="qNext">繼續</button>
+    </div>
+  `;
+}
+
+function renderFinal() {
+  return `
+    <div class="ritual">
+      <div class="ritual-decoration">✦  ✦  ✦  ✦  ✦</div>
+      <div class="ritual-text">謝謝你願意把這些寫給我。
+
+你剛剛寫下的 41 個答案，
+是 AI 從未見過的、獨一無二的你。
+
+接下來，主理人會親自為你撰寫
+一份「你的樣子」——
+大約 24-48 小時內寄到你的信箱。
+
+在等待的這段時間，
+也請你溫柔對待自己 ✨</div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-pulse reveal-btn" id="submitBtn">把這份故事交給 AI</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderThanks() {
+  return `
+    <div class="ritual">
+      <div class="end-icon">✦  ✦  ✦</div>
+      <div class="ritual-text">已收到你的故事 💫
+
+主理人正在為你親手撰寫
+一份只屬於你的靈魂建議書。
+
+報告會寄到：
+${state.answers.email || ''}
+
+24-48 小時內你會收到信件。
+記得查看垃圾信件匣 ✉️
+
+—— 抗老研究室 主理人 ——</div>
+      <div class="cover-divider" style="margin-top: 60px;">
+        ─── Powered by AI Persona System ───
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   事件綁定
+   ============================================================ */
+function attachHandlers(item) {
+  switch (item.type) {
+    case 'cover':
+      // 封面隱藏 brand 和 footer（避免與封面雙 Logo 重複）
+      brand.style.display = 'none';
+      document.getElementById('footer').style.display = 'none';
+      revealBtn('coverNext', 1500);
+      document.getElementById('coverNext').onclick = () => {
+        brand.style.display = ''; // 進入內頁後恢復
+        document.getElementById('footer').style.display = '';
+        goNext();
+      };
+      break;
+
+    case 'password':
+      const pInput = document.getElementById('passwordInput');
+      const pBtn = document.getElementById('passwordSubmit');
+      const pErr = document.getElementById('passwordError');
+      pInput.focus();
+      const checkPassword = () => {
+        if (pInput.value === CONFIG.PASSWORD) {
+          state.startedAt = new Date().toISOString();
+          goNext();
+        } else {
+          pErr.classList.add('show');
+          pInput.value = '';
+          pInput.focus();
+          setTimeout(() => pErr.classList.remove('show'), 3000);
+        }
+      };
+      pBtn.onclick = checkPassword;
+      pInput.onkeydown = (e) => { if (e.key === 'Enter') checkPassword(); };
+      break;
+
+    case 'ritual':
+      revealBtn('ritualNext', item.delay || 3000);
+      document.getElementById('ritualNext').onclick = () => goNext();
+      break;
+
+    case 'section':
+      revealBtn('sectionNext', 1200);
+      document.getElementById('sectionNext').onclick = () => goNext();
+      break;
+
+    case 'transition':
+      revealBtn('transitionNext', 4000);
+      document.getElementById('transitionNext').onclick = () => goNext();
+      break;
+
+    case 'question':
+      attachQuestionHandlers(item);
+      break;
+
+    case 'final':
+      revealBtn('submitBtn', 2000);
+      document.getElementById('submitBtn').onclick = () => submitAll();
+      break;
+  }
+}
+
+function attachQuestionHandlers(item) {
+  const back = document.getElementById('qBack');
+  const next = document.getElementById('qNext');
+  const err = document.getElementById('qError');
+  const input = document.getElementById('qInput');
+
+  // 第一題不顯示「上一題」
+  if (state.currentIndex <= 3) back.style.visibility = 'hidden';
+
+  back.onclick = () => goPrev();
+
+  // textarea 自動高度
+  if (input && input.tagName === 'TEXTAREA') {
+    autoResize(input);
+    input.addEventListener('input', () => autoResize(input));
+  }
+
+  // radio
+  if (item.input === 'radio') {
+    document.querySelectorAll('.radio-option').forEach(el => {
+      el.onclick = () => {
+        document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+        el.classList.add('selected');
+        state.answers[item.id] = el.dataset.value;
+        saveProgress();
+      };
+    });
+  }
+
+  // checkbox
+  if (item.input === 'checkbox') {
+    document.querySelectorAll('.checkbox-option').forEach(el => {
+      el.onclick = () => {
+        const current = state.answers[item.id] || [];
+        const valArr = Array.isArray(current) ? [...current] : (current ? current.split('|') : []);
+        const value = el.dataset.value;
+        const idx = valArr.indexOf(value);
+        if (idx >= 0) {
+          valArr.splice(idx, 1);
+          el.classList.remove('selected');
+        } else {
+          if (item.max && valArr.length >= item.max) {
+            // 達到上限，移除最早的
+            const oldest = valArr.shift();
+            const oldestEl = document.querySelector(`.checkbox-option[data-value="${oldest.replace(/"/g, '\\"')}"]`);
+            if (oldestEl) oldestEl.classList.remove('selected');
+          }
+          valArr.push(value);
+          el.classList.add('selected');
+        }
+        state.answers[item.id] = valArr;
+        saveProgress();
+      };
+    });
+  }
+
+  // 文字輸入
+  if (input) {
+    input.addEventListener('input', () => {
+      if (item.input === 'date') {
+        state.answers[item.id] = input.value;
+      } else {
+        state.answers[item.id] = input.value;
+      }
+      saveProgress();
+    });
+  }
+
+  next.onclick = () => {
+    if (validateQuestion(item)) {
+      goNext();
+    } else {
+      err.classList.add('show');
+      setTimeout(() => err.classList.remove('show'), 3000);
+    }
+  };
+
+  // Enter 鍵下一題（textarea 用 Ctrl+Enter）
+  if (input) {
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (input.tagName === 'TEXTAREA' && !e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        next.click();
+      }
+    });
+  }
+}
+
+function validateQuestion(item) {
+  const value = state.answers[item.id];
+
+  if (item.input === 'email') {
+    if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return false;
+    return true;
+  }
+
+  if (item.input === 'radio') return !!value;
+  if (item.input === 'checkbox') return Array.isArray(value) && value.length > 0;
+  if (item.input === 'date') return !!value;
+
+  if (!value || typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (item.input === 'textarea') return trimmed.length >= CONFIG.MIN_TEXTAREA_LENGTH;
+  return trimmed.length >= CONFIG.MIN_TEXT_LENGTH;
+}
+
+/* ============================================================
+   導航
+   ============================================================ */
+function goNext() {
+  if (state.currentIndex < FLOW.length - 1) {
+    state.currentIndex++;
+    saveProgress();
+    render();
+  }
+}
+
+function goPrev() {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+    saveProgress();
+    render();
+  }
+}
+
+/* ============================================================
+   提交答案
+   ============================================================ */
+async function submitAll() {
+  const overlay = document.getElementById('loadingOverlay');
+  const loadingText = document.getElementById('loadingText');
+  overlay.classList.add('show');
+
+  // 整理 payload
+  const payload = {
+    timestamp: new Date().toISOString(),
+    started_at: state.startedAt,
+    duration_sec: state.startedAt ? Math.round((new Date() - new Date(state.startedAt)) / 1000) : 0,
+    answers: { ...state.answers },
+  };
+
+  // checkbox 答案轉成字串便於存儲
+  Object.keys(payload.answers).forEach(k => {
+    if (Array.isArray(payload.answers[k])) {
+      payload.answers[k] = payload.answers[k].join(' / ');
+    }
+  });
+
+  loadingText.textContent = '正在用心收下你的故事⋯⋯';
+
+  try {
+    if (CONFIG.WEBHOOK_URL && CONFIG.WEBHOOK_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEBHOOK_URL') {
+      // POST 到 Google Apps Script
+      // 注意：Apps Script 預設不支援 CORS，所以用 no-cors 模式
+      await fetch(CONFIG.WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      // no-cors 模式無法讀取 response，但只要送出就算成功
+    } else {
+      // 開發測試模式：印到 console
+      console.log('=== 模擬提交（未設定 WEBHOOK_URL）===');
+      console.log(JSON.stringify(payload, null, 2));
+      await new Promise(r => setTimeout(r, 1500));
+    }
+
+    clearProgress();
+    overlay.classList.remove('show');
+    goNext();
+  } catch (err) {
+    console.error('Submit error:', err);
+    overlay.classList.remove('show');
+    alert('送出時發生問題，請稍後再試一次。\n\n（如重複失敗，請聯絡主理人）');
+  }
+}
+
+/* ============================================================
+   工具函數
+   ============================================================ */
+function revealBtn(id, delay) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('show');
+  }, delay);
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.max(120, el.scrollHeight) + 'px';
+}
+
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* ============================================================
+   啟動
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  loadProgress();
+  render();
+});
+</script>
+
+</body>
+</html>
